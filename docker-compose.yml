@@ -1,0 +1,15 @@
+services:
+  otpbot:
+    build: .
+    container_name: otpbot
+    restart: unless-stopped
+    env_file: bot.env
+    environment:
+      - DATA_DIR=/app/data
+    volumes:
+      - ./data:/app/data
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
